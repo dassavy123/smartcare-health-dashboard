@@ -125,3 +125,41 @@
     --scrim: rgba(2, 10, 8, 0.8);
     --shadow-dialog: 0 24px 60px rgba(0, 0, 0, 0.62);
 }
+
+/* ---------------------------------------------------------------
+   Theme: light — paper and white, teal for actions
+--------------------------------------------------------------- */
+
+[data-theme="light"] {
+    --surface-page: #f6faf9;
+    --surface-panel: #ffffff;
+    --surface-panel-hover: #eef5f3;
+    --surface-band: #eaf3f0;
+    --surface-well: #e7f1ed;
+    --surface-tag: #e4f0ec;
+
+    --line: #d5e5e1;
+    --line-strong: #c1d8d2;
+    --line-control: #b3cdc7;
+
+    --text: #10302e;
+    --text-2: #3f5b58;
+    --text-3: #526e6a;
+    --text-4: #4e6a66;
+    --text-5: #637f7a;
+    --text-tag: #3f5b58;
+
+    --mint: #0f766e;
+    --mint-bright: #0b5f59;
+    --mint-text: #0f766e;
+
+    --red: #c93636;
+    --red-dark: #a92a2a;
+    --red-soft: #b03a3a;
+    --amber: #9a6316;
+
+    --scrim: rgba(10, 26, 24, 0.55);
+    --shadow-dialog: 0 24px 60px rgba(16, 48, 46, 0.18);
+
+    color-scheme: light;
+}

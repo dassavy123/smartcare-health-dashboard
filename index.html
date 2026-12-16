@@ -10,12 +10,21 @@
 
     <script>
         (function () {
+            var themes = ["light", "dark", "night"];
+            var saved = null;
+
             try {
-                var saved = localStorage.getItem("smartcare_theme");
-                document.documentElement.dataset.theme = saved === "night" ? "night" : "dark";
+                saved = localStorage.getItem("smartcare_theme");
             } catch (error) {
-                document.documentElement.dataset.theme = "dark";
+                saved = null;
             }
+
+            var prefersLight = window.matchMedia
+                && window.matchMedia("(prefers-color-scheme: light)").matches;
+
+            document.documentElement.dataset.theme = themes.indexOf(saved) !== -1
+                ? saved
+                : (prefersLight ? "light" : "dark");
         })();
     </script>
 
@@ -81,6 +90,17 @@
                     >
                         <i class="icon-moon-star"></i>
                         <span>Night</span>
+                    </button>
+
+                    <button
+                        class="theme-option"
+                        type="button"
+                        data-theme-value="light"
+                        aria-pressed="false"
+                        aria-label="Light theme"
+                    >
+                        <i class="icon-sun"></i>
+                        <span>Light</span>
                     </button>
 
                 </div>

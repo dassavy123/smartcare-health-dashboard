@@ -103,30 +103,47 @@
 
 
     /* =========================================================
-       THEME — dark | night
+       THEME — light | dark | night
     ========================================================= */
 
     const THEME_KEY = "smartcare_theme";
-    const THEMES = ["dark", "night"];
-    const THEME_COLORS = { dark: "#10302e", night: "#06140f" };
+    const THEMES = ["light", "dark", "night"];
 
-    const currentTheme = () => (
-        document.documentElement.dataset.theme === "night" ? "night" : "dark"
+    const THEME_COLORS = {
+        light: "#f6faf9",
+        dark: "#10302e",
+        night: "#06140f",
+    };
+
+    const prefersLight = () => Boolean(
+        window.matchMedia
+        && window.matchMedia("(prefers-color-scheme: light)").matches
     );
 
+    const defaultTheme = () => (prefersLight() ? "light" : "dark");
+
+    const currentTheme = () => {
+        const applied = document.documentElement.dataset.theme;
+
+        return THEMES.includes(applied) ? applied : defaultTheme();
+    };
+
     function setTheme(value) {
-        const theme = THEMES.includes(value) ? value : "dark";
+        const theme = THEMES.includes(value) ? value : defaultTheme();
 
         document.documentElement.dataset.theme = theme;
 
         try {
             localStorage.setItem(THEME_KEY, theme);
         } catch (error) {
-            /* Storage blocked — theme still applies for this session. */
+            /* Storage blocked — the theme still applies to this session. */
         }
 
         document.querySelectorAll("[data-theme-value]").forEach((button) => {
-            button.setAttribute("aria-pressed", String(button.dataset.themeValue === theme));
+            button.setAttribute(
+                "aria-pressed",
+                String(button.dataset.themeValue === theme)
+            );
         });
 
         const meta = document.querySelector('meta[name="theme-color"]');

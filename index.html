@@ -4,9 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10302e">
 
     <title>SmartCare | Find Your Medicos</title>
 
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("smartcare_theme");
+                document.documentElement.dataset.theme = saved === "night" ? "night" : "dark";
+            } catch (error) {
+                document.documentElement.dataset.theme = "dark";
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.48.0/font/lucide.css">
+    <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -14,52 +28,72 @@
 
     <!-- ================= HEADER ================= -->
 
-    <header class="main-header">
+    <header class="site-header">
 
-        <div class="logo">
+        <div class="wrap head">
 
-            <div class="logo-icon">✚</div>
+            <a class="brand" href="#home">
 
-            <div>
-                <h1>SmartCare</h1>
-                <span>Find Your Medicos</span>
+                <span class="brand-mark">
+                    <i class="icon-plus"></i>
+                </span>
+
+                <span>
+                    <span class="brand-name">SmartCare</span>
+                    <span class="brand-sub">Find Your Medicos</span>
+                </span>
+
+            </a>
+
+
+            <nav class="nav" aria-label="Main">
+
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#doctors" class="nav-link">Doctors</a>
+                <a href="#nurses" class="nav-link">Nurses</a>
+                <a href="#appointments" class="nav-link">Appointments</a>
+                <a href="#emergency" class="nav-link">Emergency</a>
+
+            </nav>
+
+
+            <div class="header-actions">
+
+                <div class="theme-switch" role="group" aria-label="Theme">
+
+                    <button
+                        class="theme-option"
+                        type="button"
+                        data-theme-value="dark"
+                        aria-pressed="true"
+                        aria-label="Dark theme"
+                    >
+                        <i class="icon-moon"></i>
+                        <span>Dark</span>
+                    </button>
+
+                    <button
+                        class="theme-option"
+                        type="button"
+                        data-theme-value="night"
+                        aria-pressed="false"
+                        aria-label="Night theme"
+                    >
+                        <i class="icon-moon-star"></i>
+                        <span>Night</span>
+                    </button>
+
+                </div>
+
+
+                <a class="btn-outline" href="#doctors">
+                    Find a Doctor
+                    <i class="icon-arrow-right"></i>
+                </a>
+
             </div>
 
         </div>
-
-
-        <nav>
-
-            <a href="#home" class="nav-link active">
-                Home
-            </a>
-
-            <a href="#doctors" class="nav-link">
-                Doctors
-            </a>
-
-            <a href="#nurses" class="nav-link">
-                Nurses
-            </a>
-
-            <a href="#appointments" class="nav-link">
-                Appointments
-            </a>
-
-            <a href="#emergency" class="nav-link">
-                Emergency
-            </a>
-
-        </nav>
-
-
-        <button
-            class="header-button"
-            type="button"
-            onclick="document.getElementById('doctors').scrollIntoView({behavior:'smooth'})"
-        >
-            Find a Doctor
-        </button>
 
     </header>
 
@@ -68,109 +102,60 @@
 
     <main>
 
-
         <!-- ================= HERO ================= -->
 
-        <section id="home" class="hero-section">
+        <section id="home" class="hero">
 
-            <div class="hero-content">
+            <div class="wrap">
 
-                <span class="hero-tag">
-                    🩺 Your Health, Our Priority
-                </span>
+                <h1>
+                    Find the right doctor for your health
+                </h1>
 
-
-                <h2>
-                    Find the right doctor
-                    <span>for your health</span>
-                </h2>
-
-
-                <p>
-                    Search for trusted doctors and nurses,
-                    check their availability, and book your
-                    appointment easily.
+                <p class="hero-lead">
+                    Search for doctors and nurses, check their availability,
+                    and book your appointment easily.
                 </p>
 
 
-                <div class="search-box">
+                <div class="search-band" role="search">
 
-                    <span class="search-icon">
-                        🔍
-                    </span>
+                    <i class="icon-search ico-search"></i>
+
+                    <label class="sr-only" for="medicosearch">
+                        Search doctors and nurses
+                    </label>
 
                     <input
                         type="text"
                         id="medicosearch"
                         placeholder="Search doctor, specialization..."
+                        autocomplete="off"
                     >
 
-                    <button
-                        id="searchButton"
-                        type="button"
-                    >
+                    <button class="search-btn" id="searchButton" type="button">
                         Search
+                        <i class="icon-arrow-right"></i>
                     </button>
 
                 </div>
 
 
-                <div class="hero-stats">
+                <div class="stats">
 
                     <div>
-                        <strong>50+</strong>
-                        <span>Medical Professionals</span>
-                    </div>
-
-                    <div>
-                        <strong>20+</strong>
-                        <span>Specializations</span>
+                        <span class="stat-v tnum" id="doctorCount">3</span>
+                        <span class="stat-l">Doctors</span>
                     </div>
 
                     <div>
-                        <strong>24/7</strong>
-                        <span>Healthcare Support</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="hero-image">
-
-                <div class="hero-circle"></div>
-
-                <img
-                    src="assets/images/doctor-hero.png"
-                    alt="Healthcare professional"
-                    onerror="this.style.display='none'"
-                >
-
-
-                <div class="floating-card doctor-floating-card">
-
-                    <div class="floating-icon">
-                        👨‍⚕️
+                        <span class="stat-v tnum" id="nurseCount">3</span>
+                        <span class="stat-l">Nurses</span>
                     </div>
 
                     <div>
-                        <strong>Expert Doctors</strong>
-                        <span>Ready to help you</span>
-                    </div>
-
-                </div>
-
-
-                <div class="floating-card appointment-floating-card">
-
-                    <div class="floating-icon">
-                        ✓
-                    </div>
-
-                    <div>
-                        <strong>Easy Booking</strong>
-                        <span>Book in minutes</span>
+                        <span class="stat-v" id="locationValue">Kolkata</span>
+                        <span class="stat-l">Location</span>
                     </div>
 
                 </div>
@@ -182,83 +167,42 @@
 
         <!-- ================= QUICK ACTIONS ================= -->
 
-        <section class="quick-actions-section">
+        <section class="section quick-actions-section">
 
-            <div class="section-heading">
-
-                <span>QUICK ACCESS</span>
+            <div class="wrap">
 
                 <h2>
                     How can we help you?
                 </h2>
 
-            </div>
 
+                <div class="quick-grid">
 
-            <div class="quick-actions">
+                    <a class="quick-link" href="#doctors">
+                        <i class="icon-stethoscope ico"></i>
+                        <span class="quick-name">Find a Doctor</span>
+                        <i class="icon-arrow-up-right arrow"></i>
+                    </a>
 
-                <a href="#doctors" class="quick-card">
+                    <a class="quick-link" href="#nurses">
+                        <i class="icon-heart-pulse ico"></i>
+                        <span class="quick-name">Find a Nurse</span>
+                        <i class="icon-arrow-up-right arrow"></i>
+                    </a>
 
-                    <div class="quick-icon doctor-icon">
-                        👨‍⚕️
-                    </div>
+                    <a class="quick-link" href="#appointments">
+                        <i class="icon-calendar-check ico"></i>
+                        <span class="quick-name">My Appointments</span>
+                        <i class="icon-arrow-up-right arrow"></i>
+                    </a>
 
-                    <div>
-                        <h3>Find a Doctor</h3>
-                        <p>Search doctors by specialty</p>
-                    </div>
+                    <a class="quick-link emg" href="#emergency">
+                        <i class="icon-siren ico"></i>
+                        <span class="quick-name">Emergency Help</span>
+                        <i class="icon-arrow-up-right arrow"></i>
+                    </a>
 
-                    <span class="arrow">→</span>
-
-                </a>
-
-
-                <a href="#nurses" class="quick-card">
-
-                    <div class="quick-icon nurse-icon">
-                        👩‍⚕️
-                    </div>
-
-                    <div>
-                        <h3>Find a Nurse</h3>
-                        <p>Get professional nursing care</p>
-                    </div>
-
-                    <span class="arrow">→</span>
-
-                </a>
-
-
-                <a href="#appointments" class="quick-card">
-
-                    <div class="quick-icon appointment-icon">
-                        📅
-                    </div>
-
-                    <div>
-                        <h3>My Appointments</h3>
-                        <p>View your upcoming visits</p>
-                    </div>
-
-                    <span class="arrow">→</span>
-
-                </a>
-
-
-                <a href="#emergency" class="quick-card emergency-card">
-
-                    <div class="quick-icon emergency-icon">
-                        🚑
-                    </div>
-
-                    <div>
-                        <h3>Emergency Help</h3>
-                        <p>Get urgent assistance</p>
-                    </div>
-
-                    <span class="arrow">→</span>
-
-                </a>
+                </div>
 
             </div>
 
@@ -267,64 +211,47 @@
 
         <!-- ================= SPECIALIZATIONS ================= -->
 
-        <section class="specialization-section">
+        <section class="section specialization-section">
 
-            <div class="section-heading">
+            <div class="wrap">
 
-                <span>EXPLORE</span>
-
-                <h2>
-                    Popular Specializations
-                </h2>
-
-                <p>
-                    Find specialists according to your healthcare needs.
-                </p>
-
-            </div>
-
-
-            <div class="specialization-grid">
-
-                <div class="specialization-card">
-                    <div class="specialization-image">❤️</div>
-                    <h3>Cardiology</h3>
-                    <p>Heart specialists</p>
+                <div class="sec-head">
+                    <h2>Popular Specializations</h2>
                 </div>
 
 
-                <div class="specialization-card">
-                    <div class="specialization-image">🧠</div>
-                    <h3>Neurology</h3>
-                    <p>Brain & nervous system</p>
-                </div>
+                <div class="spec-grid">
 
+                    <div class="spec" role="button" tabindex="0" data-specialty="Cardio">
+                        <h3>Cardiology</h3>
+                        <p>Heart specialists</p>
+                    </div>
 
-                <div class="specialization-card">
-                    <div class="specialization-image">🩺</div>
-                    <h3>Dermatology</h3>
-                    <p>Skin specialists</p>
-                </div>
+                    <div class="spec" role="button" tabindex="0" data-specialty="Neuro">
+                        <h3>Neurology</h3>
+                        <p>Brain &amp; nervous system</p>
+                    </div>
 
+                    <div class="spec" role="button" tabindex="0" data-specialty="Derma">
+                        <h3>Dermatology</h3>
+                        <p>Skin specialists</p>
+                    </div>
 
-                <div class="specialization-card">
-                    <div class="specialization-image">🦷</div>
-                    <h3>Dentistry</h3>
-                    <p>Dental care</p>
-                </div>
+                    <div class="spec" role="button" tabindex="0" data-specialty="Dent">
+                        <h3>Dentistry</h3>
+                        <p>Dental care</p>
+                    </div>
 
+                    <div class="spec" role="button" tabindex="0" data-specialty="Ophth">
+                        <h3>Ophthalmology</h3>
+                        <p>Eye specialists</p>
+                    </div>
 
-                <div class="specialization-card">
-                    <div class="specialization-image">👁️</div>
-                    <h3>Ophthalmology</h3>
-                    <p>Eye specialists</p>
-                </div>
+                    <div class="spec" role="button" tabindex="0" data-specialty="Ortho">
+                        <h3>Orthopedics</h3>
+                        <p>Bone &amp; joint care</p>
+                    </div>
 
-
-                <div class="specialization-card">
-                    <div class="specialization-image">🦴</div>
-                    <h3>Orthopedics</h3>
-                    <p>Bone & joint care</p>
                 </div>
 
             </div>
@@ -334,159 +261,121 @@
 
         <!-- ================= DOCTORS ================= -->
 
-        <section
-            id="doctors"
-            class="professionals-section"
-        >
+        <section id="doctors" class="section professionals-section">
 
-            <div class="section-heading">
+            <div class="wrap">
 
-                <span>OUR PROFESSIONALS</span>
+                <div class="sec-head">
+                    <h2>Meet Our Doctors</h2>
+                </div>
 
-                <h2>
-                    Meet Our Doctors
-                </h2>
 
-                <p>
-                    Connect with experienced medical professionals.
-                </p>
+                <div id="doctorsList" class="pro-grid"></div>
 
             </div>
-
-
-            <div
-                id="doctorsList"
-                class="professionals-grid"
-            ></div>
 
         </section>
 
 
         <!-- ================= NURSES ================= -->
 
-        <section
-            id="nurses"
-            class="professionals-section nurses-section"
-        >
+        <section id="nurses" class="section nurses-section">
 
-            <div class="section-heading">
+            <div class="wrap">
 
-                <span>PROFESSIONAL CARE</span>
+                <div class="sec-head">
 
-                <h2>
-                    Our Nursing Team
-                </h2>
+                    <h2>Our Nursing Team</h2>
 
-                <p>
-                    Professional nursing support when you need it.
-                </p>
+                    <div class="mini-search">
+
+                        <i class="icon-search"></i>
+
+                        <label class="sr-only" for="nurseSearch">
+                            Search nurses
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nurseSearch"
+                            placeholder="Search nurses..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div id="nursesList" class="pro-grid"></div>
 
             </div>
-
-
-            <!-- IMPORTANT: JavaScript renders nurses here -->
-
-            <div
-                id="nursesList"
-                class="professionals-grid"
-            ></div>
 
         </section>
 
 
         <!-- ================= APPOINTMENTS ================= -->
 
-        <section
-            id="appointments"
-            class="appointments-section"
-        >
+        <section id="appointments" class="section appointments-section">
 
-            <div class="section-heading">
+            <div class="wrap">
 
-                <span>YOUR HEALTHCARE</span>
+                <div class="sec-head">
+                    <h2>Your Appointments</h2>
+                </div>
 
-                <h2>
-                    Your Appointments
-                </h2>
 
-                <p>
-                    Keep track of your scheduled healthcare visits.
-                </p>
+                <div id="appointmentsList" class="records"></div>
 
             </div>
-
-
-            <div
-                id="appointmentsList"
-                class="appointments-container"
-            ></div>
 
         </section>
 
 
         <!-- ================= EMERGENCY ================= -->
 
-        <section
-            id="emergency"
-            class="emergency-section"
-        >
+        <section id="emergency" class="section emergency-section">
 
-            <div class="emergency-content">
+            <div class="wrap">
 
-                <div class="emergency-icon-large">
-                    🚑
+                <div class="emg-top">
+
+                    <div class="emg-copy">
+
+                        <h2>Emergency Assistance</h2>
+
+                        <p>
+                            This is a demo and sends no ambulance.
+                            In an emergency, <a href="tel:112">call 112</a>.
+                        </p>
+
+                    </div>
+
+
+                    <div class="emg-actions">
+
+                        <a class="btn-red" href="tel:112">
+                            <i class="icon-phone"></i>
+                            Call 112
+                        </a>
+
+                        <button class="btn-outline" id="sosButton" type="button">
+                            Try Ambulance Demo
+                        </button>
+
+                    </div>
+
                 </div>
 
 
-                <div>
-
-                    <span>
-                        NEED URGENT HELP?
-                    </span>
-
-                    <h2>
-                        Emergency Assistance
-                    </h2>
-
-                    <p>
-                        Tap below to dispatch the nearest available
-                        ambulance to your location right away.
-                    </p>
-
-                </div>
+                <h3 class="amb-head">
+                    Sample Ambulances
+                </h3>
 
 
-                <button
-                    id="sosButton"
-                    class="emergency-button"
-                    type="button"
-                >
-                    Request Ambulance
-                </button>
+                <div id="ambulanceList" class="amb-grid"></div>
 
             </div>
-
-
-            <div class="emergency-fleet-heading">
-
-                <span>RAPID RESPONSE</span>
-
-                <h2>
-                    Available Ambulances Near You
-                </h2>
-
-                <p>
-                    Pick the vehicle that matches the situation —
-                    fare is shown upfront, no surprises.
-                </p>
-
-            </div>
-
-
-            <div
-                id="ambulanceList"
-                class="ambulance-grid"
-            ></div>
 
         </section>
 
@@ -495,46 +384,43 @@
 
     <!-- ================= FOOTER ================= -->
 
-    <footer>
+    <footer class="site-footer">
 
-        <div class="footer-content">
+        <div class="wrap foot">
 
-            <div class="footer-brand">
+            <div class="foot-brand">
 
-                <div class="footer-logo">
-                    ✚ SmartCare
-                </div>
+                <a class="brand" href="#home">
+
+                    <span class="brand-mark">
+                        <i class="icon-plus"></i>
+                    </span>
+
+                    <span class="brand-name">SmartCare</span>
+
+                </a>
 
                 <p>
-                    Making healthcare easier,
-                    simpler and more accessible.
+                    Making healthcare easier, simpler and more accessible.
                 </p>
 
             </div>
 
 
-            <div class="footer-links">
+            <nav class="foot-links" aria-label="Footer">
 
                 <a href="#home">Home</a>
-
                 <a href="#doctors">Doctors</a>
-
                 <a href="#nurses">Nurses</a>
+                <a href="#appointments">Appointments</a>
+                <a href="#emergency">Emergency</a>
 
-                <a href="#appointments">
-                    Appointments
-                </a>
-
-                <a href="#emergency">
-                    Emergency
-                </a>
-
-            </div>
+            </nav>
 
         </div>
 
 
-        <div class="footer-bottom">
+        <div class="wrap foot-bottom">
 
             <p>
                 © 2026 SmartCare. All rights reserved.
@@ -550,6 +436,9 @@
     <div
         id="appointmentModal"
         class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="appointmentModalTitle"
     >
 
         <div class="modal-content">
@@ -558,12 +447,13 @@
                 id="closeModal"
                 class="close-button"
                 type="button"
+                aria-label="Close"
             >
                 &times;
             </button>
 
 
-            <h2>
+            <h2 id="appointmentModalTitle">
                 Book Appointment
             </h2>
 
@@ -614,10 +504,7 @@
                     Available Time
                 </label>
 
-                <select
-                    id="appointmentTime"
-                    required
-                >
+                <select id="appointmentTime" required>
 
                     <option value="">
                         Select a time
@@ -634,19 +521,16 @@
 
                     <label class="payment-option selected">
                         <input type="radio" name="appointmentPayment" value="Cash at Visit" checked>
-                        <span class="payment-icon">💵</span>
                         Cash
                     </label>
 
                     <label class="payment-option">
                         <input type="radio" name="appointmentPayment" value="UPI">
-                        <span class="payment-icon">📱</span>
                         UPI
                     </label>
 
                     <label class="payment-option">
                         <input type="radio" name="appointmentPayment" value="Card">
-                        <span class="payment-icon">💳</span>
                         Card
                     </label>
 
@@ -654,16 +538,13 @@
 
 
                 <div class="fee-summary">
-                    <span>Amount Payable</span>
+                    <span>Amount due</span>
                     <span id="appointmentFeeDisplay">₹0</span>
                 </div>
 
 
-                <button
-                    type="submit"
-                    class="confirm-button"
-                >
-                    Confirm & Pay
+                <button type="submit" class="confirm-button">
+                    Confirm Booking
                 </button>
 
             </form>
@@ -678,6 +559,9 @@
     <div
         id="ambulanceModal"
         class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ambulanceModalTitle"
     >
 
         <div class="modal-content">
@@ -686,14 +570,21 @@
                 id="closeAmbulanceModal"
                 class="close-button"
                 type="button"
+                aria-label="Close"
             >
                 &times;
             </button>
 
 
-            <h2>
-                Request an Ambulance
+            <h2 id="ambulanceModalTitle">
+                Ambulance Demo
             </h2>
+
+
+            <p class="modal-note">
+                No ambulance will be sent. For an emergency,
+                <a href="tel:112">call 112</a>.
+            </p>
 
 
             <div class="selected-ambulance">
@@ -770,19 +661,16 @@
 
                     <label class="payment-option selected">
                         <input type="radio" name="ambulancePayment" value="Cash on Arrival" checked>
-                        <span class="payment-icon">💵</span>
                         Cash
                     </label>
 
                     <label class="payment-option">
                         <input type="radio" name="ambulancePayment" value="UPI">
-                        <span class="payment-icon">📱</span>
                         UPI
                     </label>
 
                     <label class="payment-option">
                         <input type="radio" name="ambulancePayment" value="Card">
-                        <span class="payment-icon">💳</span>
                         Card
                     </label>
 
@@ -790,16 +678,13 @@
 
 
                 <div class="fee-summary">
-                    <span>Estimated Fare</span>
+                    <span>Estimated fare</span>
                     <span id="ambulanceFareEstimate">₹0</span>
                 </div>
 
 
-                <button
-                    type="submit"
-                    class="confirm-button emergency-confirm"
-                >
-                    Dispatch Ambulance Now
+                <button type="submit" class="confirm-button emergency-confirm">
+                    Save Demo Request
                 </button>
 
             </form>
@@ -814,12 +699,15 @@
     <div
         id="successMessage"
         class="success-message"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="successTitle"
     >
 
         <div class="success-content">
 
             <div id="successIcon" class="success-icon">
-                ✓
+                <i class="icon-check"></i>
             </div>
 
             <h2 id="successTitle">
@@ -830,10 +718,7 @@
                 Your appointment has been booked successfully.
             </p>
 
-            <button
-                id="doneButton"
-                type="button"
-            >
+            <button id="doneButton" type="button">
                 Done
             </button>
 
@@ -848,10 +733,10 @@
         id="emergencyFab"
         class="emergency-fab"
         type="button"
-        title="Request emergency ambulance"
-        aria-label="Request emergency ambulance"
+        title="Ambulance demo"
+        aria-label="Ambulance demo"
     >
-        🚑
+        <i class="icon-ambulance"></i>
     </button>
 
 

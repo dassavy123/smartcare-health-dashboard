@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10302e">
+
+    <title>SmartCare | Find Your Medicos</title>
+
+    <script>
+        (function () {
+            var themes = ["light", "dark", "night"];
+            var saved = null;
+
+            try {
+                saved = localStorage.getItem("smartcare_theme");
+            } catch (error) {
+                saved = null;
+            }
+
+            var prefersLight = window.matchMedia
+                && window.matchMedia("(prefers-color-scheme: light)").matches;
+
+            document.documentElement.dataset.theme = themes.indexOf(saved) !== -1
+                ? saved
+                : (prefersLight ? "light" : "dark");
+        })();
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.48.0/font/lucide.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+
+        <div class="wrap head">
+
+            <a class="brand" href="#home">
+
+                <span class="brand-mark">
+                    <i class="icon-plus"></i>
+                </span>
+
+                <span>
+                    <span class="brand-name">SmartCare</span>
+                    <span class="brand-sub">Find Your Medicos</span>
+                </span>
+
+            </a>
+
+
+            <nav class="nav" aria-label="Main">
+
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#doctors" class="nav-link">Doctors</a>
+                <a href="#nurses" class="nav-link">Nurses</a>
+                <a href="#appointments" class="nav-link">Appointments</a>
+                <a href="#emergency" class="nav-link">Emergency</a>
+
+            </nav>
+
+
+            <div class="header-actions">
+
+                <div class="theme-switch" role="group" aria-label="Theme">
+
+                    <button
+                        class="theme-option"
+                        type="button"
+                        data-theme-value="light"
+                        aria-pressed="false"
+                        aria-label="Light theme"
+                    >
+                        <i class="icon-sun"></i>
+                        <span>Light</span>
+                    </button>
+
+                    <button
+                        class="theme-option"
+                        type="button"
+                        data-theme-value="dark"
+                        aria-pressed="true"
+                        aria-label="Dark theme"
+                    >
+                        <i class="icon-moon"></i>
+                        <span>Dark</span>
+                    </button>
+
+                    <button
+                        class="theme-option"
+                        type="button"
+                        data-theme-value="night"
+                        aria-pressed="false"
+                        aria-label="Night theme"
+                    >
+                        <i class="icon-moon-star"></i>
+                        <span>Night</span>
+                    </button>
+
+                </div>
+
+
+                <span class="account-chip" id="accountChip" hidden>
+                    <i class="icon-user"></i>
+                    <span id="accountName">Account</span>
+                </span>
+
+                <button class="btn-outline" id="accountButton" type="button">
+                    <i class="icon-log-in"></i>
+                    <span>Sign in</span>
+                </button>
+
+                <button
+                    class="btn-icon"
+                    id="signOutButton"
+                    type="button"
+                    title="Sign out"
+                    aria-label="Sign out"
+                    hidden
+                >
+                    <i class="icon-log-out"></i>
+                </button>
+
+                <a class="btn-outline btn-cta" href="#doctors">
+                    Find a Doctor
+                    <i class="icon-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+        <!-- ================= HERO ================= -->
+
+        <section id="home" class="hero">
+
+            <div class="wrap">
+
+                <h1>
+                    Find the right doctor for your health
+                </h1>
+
+                <p class="hero-lead">
+                    Search for doctors and nurses, check their availability,
+                    and book your appointment easily.
+                </p>
+
+
+                <div class="search-band" role="search">
+
+                    <i class="icon-search ico-search"></i>
+
+                    <label class="sr-only" for="medicosearch">
+                        Search doctors and nurses
+                    </label>
+
+                    <input
+                        type="text"
+                        id="medicosearch"
+                        placeholder="Search doctor, specialization..."
+                        autocomplete="off"
+                    >
+
+                    <button class="search-btn" id="searchButton" type="button">
+                        Search
+                        <i class="icon-arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div>
+                        <span class="stat-v tnum" id="doctorCount">3</span>
+                        <span class="stat-l">Doctors</span>
+                    </div>
+
+                    <div>
+                        <span class="stat-v tnum" id="nurseCount">3</span>
+                        <span class="stat-l">Nurses</span>
+                    </div>
+
+                    <div>
+                        <span class="stat-v" id="locationValue">Kolkata</span>
+                        <span class="stat-l">Location</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUICK ACTIONS ================= -->
+
+        <section class="section quick-actions-section">
+
+            <div class="wrap">
+
+                <h2>
+                    How can we help you?
+                </h2>
+
+
+                <div class="quick-grid">
+
+                    <a class="quick-link" href="#doctors">
+                        <i class="icon-stethoscope ico"></i>
+                        <span class="quick-name">Find a Doctor</span>
+                        <i class="icon-arrow-up-right arrow"></i>
+                    </a>
+
+                    <a class="quick-link" href="#nurses">
+                        <i class="icon-heart-pulse ico"></i>
+                        <span class="quick-name">Find a Nurse</span>
+                        <i class="icon-arrow-up-right arrow"></i>
+                    </a>
+
+                    <a class="quick-link" href="#appointments">
+                        <i class="icon-calendar-check ico"></i>
+                        <span class="quick-name">My Appointments</span>
+                        <i class="icon-arrow-up-right arrow"></i>
+                    </a>
+
+                    <a class="quick-link emg" href="#emergency">
+                        <i class="icon-siren ico"></i>
+                        <span class="quick-name">Emergency Help</span>
+                        <i class="icon-arrow-up-right arrow"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SPECIALIZATIONS ================= -->
+
+        <section class="section specialization-section">
+
+            <div class="wrap">
+
+                <div class="sec-head">
+                    <h2>Popular Specializations</h2>
+                </div>
+
+
+                <div class="spec-grid">
+
+                    <div class="spec" role="button" tabindex="0" data-specialty="Cardio">
+                        <h3>Cardiology</h3>
+                        <p>Heart specialists</p>
+                    </div>
+
+                    <div class="spec" role="button" tabindex="0" data-specialty="Neuro">
+                        <h3>Neurology</h3>
+                        <p>Brain &amp; nervous system</p>
+                    </div>
+
+                    <div class="spec" role="button" tabindex="0" data-specialty="Derma">
+                        <h3>Dermatology</h3>
+                        <p>Skin specialists</p>
+                    </div>
+
+                    <div class="spec" role="button" tabindex="0" data-specialty="Dent">
+                        <h3>Dentistry</h3>
+                        <p>Dental care</p>
+                    </div>
+
+                    <div class="spec" role="button" tabindex="0" data-specialty="Ophth">
+                        <h3>Ophthalmology</h3>
+                        <p>Eye specialists</p>
+                    </div>
+
+                    <div class="spec" role="button" tabindex="0" data-specialty="Ortho">
+                        <h3>Orthopedics</h3>
+                        <p>Bone &amp; joint care</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DOCTORS ================= -->
+
+        <section id="doctors" class="section professionals-section">
+
+            <div class="wrap">
+
+                <div class="sec-head">
+                    <h2>Meet Our Doctors</h2>
+                </div>
+
+
+                <div id="doctorsList" class="pro-grid"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= NURSES ================= -->
+
+        <section id="nurses" class="section nurses-section">
+
+            <div class="wrap">
+
+                <div class="sec-head">
+
+                    <h2>Our Nursing Team</h2>
+
+                    <div class="mini-search">
+
+                        <i class="icon-search"></i>
+
+                        <label class="sr-only" for="nurseSearch">
+                            Search nurses
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nurseSearch"
+                            placeholder="Search nurses..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div id="nursesList" class="pro-grid"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= APPOINTMENTS ================= -->
+
+        <section id="appointments" class="section appointments-section">
+
+            <div class="wrap">
+
+                <div class="sec-head">
+                    <h2>Your Appointments</h2>
+                </div>
+
+
+                <div id="appointmentsList" class="records"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EMERGENCY ================= -->
+
+        <section id="emergency" class="section emergency-section">
+
+            <div class="wrap">
+
+                <div class="emg-top">
+
+                    <div class="emg-copy">
+
+                        <h2>Emergency Assistance</h2>
+
+                        <p>
+                            This is a demo and sends no ambulance.
+                            In an emergency, <a href="tel:112">call 112</a>.
+                        </p>
+
+                    </div>
+
+
+                    <div class="emg-actions">
+
+                        <a class="btn-red" href="tel:112">
+                            <i class="icon-phone"></i>
+                            Call 112
+                        </a>
+
+                        <button class="btn-outline" id="sosButton" type="button">
+                            Try Ambulance Demo
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <h3 class="amb-head">
+                    Sample Ambulances
+                </h3>
+
+
+                <div id="ambulanceList" class="amb-grid"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <div class="wrap foot">
+
+            <div class="foot-brand">
+
+                <a class="brand" href="#home">
+
+                    <span class="brand-mark">
+                        <i class="icon-plus"></i>
+                    </span>
+
+                    <span class="brand-name">SmartCare</span>
+
+                </a>
+
+                <p>
+                    Making healthcare easier, simpler and more accessible.
+                </p>
+
+            </div>
+
+
+            <nav class="foot-links" aria-label="Footer">
+
+                <a href="#home">Home</a>
+                <a href="#doctors">Doctors</a>
+                <a href="#nurses">Nurses</a>
+                <a href="#appointments">Appointments</a>
+                <a href="#emergency">Emergency</a>
+
+            </nav>
+
+        </div>
+
+
+        <div class="wrap foot-bottom">
+
+            <p>
+                © 2026 SmartCare. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= APPOINTMENT MODAL ================= -->
+
+    <div
+        id="appointmentModal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="appointmentModalTitle"
+    >
+
+        <div class="modal-content">
+
+            <button
+                id="closeModal"
+                class="close-button"
+                type="button"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+
+            <h2 id="appointmentModalTitle">
+                Book Appointment
+            </h2>
+
+
+            <div class="selected-doctor">
+
+                <h3 id="selectedDoctor">
+                    Professional Name
+                </h3>
+
+                <p id="selectedSpecialization">
+                    Specialization
+                </p>
+
+                <p id="selectedRate" class="rate-line">
+                    Consultation Fee: ₹0
+                </p>
+
+            </div>
+
+
+            <form id="appointmentForm" class="styled-form">
+
+                <label for="patientName">
+                    Patient Name
+                </label>
+
+                <input
+                    type="text"
+                    id="patientName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+
+                <label for="appointmentDate">
+                    Appointment Date
+                </label>
+
+                <input
+                    type="date"
+                    id="appointmentDate"
+                    required
+                >
+
+
+                <label for="appointmentTime">
+                    Available Time
+                </label>
+
+                <select id="appointmentTime" required>
+
+                    <option value="">
+                        Select a time
+                    </option>
+
+                </select>
+
+
+                <label>
+                    Payment Method
+                </label>
+
+                <div class="payment-methods" id="appointmentPaymentMethods">
+
+                    <label class="payment-option selected">
+                        <input type="radio" name="appointmentPayment" value="Cash at Visit" checked>
+                        Cash
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="appointmentPayment" value="UPI">
+                        UPI
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="appointmentPayment" value="Card">
+                        Card
+                    </label>
+
+                </div>
+
+
+                <div class="fee-summary">
+                    <span>Amount due</span>
+                    <span id="appointmentFeeDisplay">₹0</span>
+                </div>
+
+
+                <p class="form-error" id="appointmentError" role="alert" hidden></p>
+
+
+                <button type="submit" class="confirm-button">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= AMBULANCE MODAL ================= -->
+
+    <div
+        id="ambulanceModal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ambulanceModalTitle"
+    >
+
+        <div class="modal-content">
+
+            <button
+                id="closeAmbulanceModal"
+                class="close-button"
+                type="button"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+
+            <h2 id="ambulanceModalTitle">
+                Ambulance Demo
+            </h2>
+
+
+            <p class="modal-note">
+                No ambulance will be sent. For an emergency,
+                <a href="tel:112">call 112</a>.
+            </p>
+
+
+            <div class="selected-ambulance">
+
+                <h3 id="selectedAmbulance">
+                    Ambulance Type
+                </h3>
+
+                <p id="selectedAmbulanceInfo">
+                    ETA · Base Fare
+                </p>
+
+            </div>
+
+
+            <form id="ambulanceForm" class="styled-form">
+
+                <label for="ambulancePatientName">
+                    Patient Name
+                </label>
+
+                <input
+                    type="text"
+                    id="ambulancePatientName"
+                    placeholder="Who needs the ambulance?"
+                    required
+                >
+
+
+                <label for="ambulanceContact">
+                    Contact Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="ambulanceContact"
+                    placeholder="10-digit mobile number"
+                    pattern="[0-9]{10}"
+                    required
+                >
+
+
+                <label for="pickupAddress">
+                    Pickup Address
+                </label>
+
+                <input
+                    type="text"
+                    id="pickupAddress"
+                    placeholder="House no., street, locality"
+                    required
+                >
+
+
+                <label for="distanceKm">
+                    Approx. Distance To Hospital (km)
+                </label>
+
+                <input
+                    type="number"
+                    id="distanceKm"
+                    min="1"
+                    max="80"
+                    value="5"
+                    required
+                >
+
+
+                <label>
+                    Payment Method
+                </label>
+
+                <div class="payment-methods" id="ambulancePaymentMethods">
+
+                    <label class="payment-option selected">
+                        <input type="radio" name="ambulancePayment" value="Cash on Arrival" checked>
+                        Cash
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="ambulancePayment" value="UPI">
+                        UPI
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="ambulancePayment" value="Card">
+                        Card
+                    </label>
+
+                </div>
+
+
+                <div class="fee-summary">
+                    <span>Estimated fare</span>
+                    <span id="ambulanceFareEstimate">₹0</span>
+                </div>
+
+
+                <p class="form-error" id="ambulanceError" role="alert" hidden></p>
+
+
+                <button type="submit" class="confirm-button emergency-confirm">
+                    Save Demo Request
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= AUTH MODAL ================= -->
+
+    <div
+        id="authModal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="authTitle"
+    >
+
+        <div class="modal-content">
+
+            <button
+                id="closeAuthModal"
+                class="close-button"
+                type="button"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+
+            <h2 id="authTitle">
+                Sign in
+            </h2>
+
+
+            <div class="auth-tabs" role="group" aria-label="Account action">
+
+                <button
+                    class="auth-tab is-active"
+                    type="button"
+                    data-auth-mode="login"
+                    aria-pressed="true"
+                >
+                    Sign in
+                </button>
+
+                <button
+                    class="auth-tab"
+                    type="button"
+                    data-auth-mode="register"
+                    aria-pressed="false"
+                >
+                    Create account
+                </button>
+
+            </div>
+
+
+            <form id="authForm" class="styled-form">
+
+                <label for="authName" id="authNameLabel" hidden>
+                    Full name
+                </label>
+
+                <input
+                    type="text"
+                    id="authName"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    hidden
+                >
+
+
+                <label for="authEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+
+                <label for="authPassword">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="authPassword"
+                    placeholder="At least 8 characters"
+                    autocomplete="current-password"
+                    required
+                >
+
+
+                <p class="form-error" id="authError" role="alert" hidden></p>
+
+
+                <button type="submit" class="confirm-button" id="authSubmit">
+                    Sign in
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SUCCESS MESSAGE ================= -->
+
+    <div
+        id="successMessage"
+        class="success-message"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="successTitle"
+    >
+
+        <div class="success-content">
+
+            <div id="successIcon" class="success-icon">
+                <i class="icon-check"></i>
+            </div>
+
+            <h2 id="successTitle">
+                Appointment Confirmed
+            </h2>
+
+            <p id="confirmationText">
+                Your appointment has been booked successfully.
+            </p>
+
+            <button id="doneButton" type="button">
+                Done
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= EMERGENCY FAB ================= -->
+
+    <button
+        id="emergencyFab"
+        class="emergency-fab"
+        type="button"
+        title="Ambulance demo"
+        aria-label="Ambulance demo"
+    >
+        <i class="icon-ambulance"></i>
+    </button>
+
+
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

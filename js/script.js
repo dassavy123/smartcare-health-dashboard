@@ -58,6 +58,7 @@
             person("Dr. Ananya Sharma", "Cardiologist", 4.8, 900, "1559839734-2b71ea197ec2", MWF, ["10:00 AM", "1:00 PM", "4:00 PM"]),
             person("Dr. Rahul Sen", "Dermatologist", 4.6, 700, "1612349317150-e413f6a5b16d", TTS, ["11:00 AM", "2:00 PM", "5:00 PM"]),
             person("Dr. Priya Das", "Neurologist", 4.9, 1100, "1594824476967-48c8b964273f", MTF, ["9:00 AM", "1:00 PM", "6:00 PM"]),
+            person("Dr. Sneha Sadhukhan", "Gynecologist", 4.8, 900, "1559839734-2b71ea197ec2", MWF, ["10:00 AM", "1:00 PM", "4:00 PM"]),
         ],
 
         nurse: [

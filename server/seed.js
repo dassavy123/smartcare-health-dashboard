@@ -42,6 +42,18 @@ const doctors = [
     availableDays: ["Monday", "Tuesday", "Friday"],
     availableTimes: ["9:00 AM", "1:00 PM", "6:00 PM"],
   },
+  {
+    name: "Dr. Sneha Sadhukhan",
+    type: "doctor",
+    specialization: "Gynecologist",
+    location: "Kolkata",
+    rating: 4.8,
+    rate: 900,
+    image:
+      "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80",
+    availableDays: ["Monday", "Wednesday", "Friday"],
+    availableTimes: ["10:00 AM", "1:00 PM", "4:00 PM"],
+  },
 ];
 
 const nurses = [
